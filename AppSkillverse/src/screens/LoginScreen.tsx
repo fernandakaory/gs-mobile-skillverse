@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert } from 'react-native';
+import React from 'react';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
 import { StackScreenProps } from '@react-navigation/stack';
 
-// Tipagem das rotas do Stack
 type RootStackParamList = {
   Welcome: undefined;
   Login: undefined;
@@ -12,23 +11,21 @@ type RootStackParamList = {
 type LoginScreenProps = StackScreenProps<RootStackParamList, 'Login'>;
 
 const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
-  
   return (
     <View style={styles.container}>
-      <View style={styles.containerHeader}>
-        <Text style={styles.title}>LOGIN</Text>
-      </View>
+      
+      <Text style={styles.title}>LOGIN</Text>
 
-      <View style={styles.containerForm}>
-        <Text style={styles.message}>Email</Text>
+      <View style={styles.form}>
+        <Text style={styles.label}>Email</Text>
         <TextInput
           placeholder="Digite seu email..."
           style={styles.input}
-          autoCapitalize="none"
           keyboardType="email-address"
+          autoCapitalize="none"
         />
 
-        <Text style={styles.message}>Senha</Text>
+        <Text style={styles.label}>Senha</Text>
         <TextInput
           placeholder="Digite sua senha..."
           secureTextEntry
@@ -40,14 +37,13 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.buttonRegister}
+          style={styles.registerButton}
           onPress={() => navigation.navigate('Register')}
         >
-          <Text style={styles.registerText}>
-            Não possui uma conta? Cadastre-se
-          </Text>
+          <Text style={styles.registerText}>Não possui uma conta? Cadastre-se</Text>
         </TouchableOpacity>
       </View>
+
     </View>
   );
 };
@@ -55,57 +51,62 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#199fa8',
+    backgroundColor: '#ffffff',
+    alignItems: 'center',
+    paddingTop: 80,
   },
-  containerHeader: {
-    marginTop: 50,
-    marginBottom: 40,
-  },
+
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: 'bold',
-    color: 'black',
-    textAlign: 'center',
+    marginBottom: 40,
+    color: '#000',
   },
-  containerForm: {
-    backgroundColor: '#FFF',
-    flex: 1,
-    borderTopLeftRadius: 25,
-    borderTopRightRadius: 25,
-    paddingTop: 20,
-    paddingHorizontal: 25,
+
+  form: {
+    width: '85%',
   },
-  message: {
-    fontSize: 20,
-    marginTop: 28,
+
+  label: {
+    fontSize: 18,
+    marginBottom: 8,
+    color: '#444',
   },
+
   input: {
-    borderBottomWidth: 1,
-    height: 40,
-    marginBottom: 12,
+    backgroundColor: '#f5f5f5',
+    borderRadius: 12,
+    paddingHorizontal: 15,
+    paddingVertical: 12,
     fontSize: 16,
+    marginBottom: 18,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
   },
+
   button: {
     backgroundColor: '#199fa8',
-    width: '100%',
-    borderRadius: 4,
+    borderRadius: 12,
     paddingVertical: 15,
-    marginTop: 20,
-    justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 10,
   },
+
   buttonText: {
-    color: '#474747',
     fontSize: 18,
     fontWeight: 'bold',
+    color: '#fff',
   },
-  buttonRegister: {
-    marginTop: 14,
+
+  registerButton: {
+    marginTop: 18,
     alignSelf: 'center',
   },
+
   registerText: {
-    color: '#a1a1a1',
-  },
+    color: '#777',
+    fontSize: 15,
+  }
 });
 
 export default LoginScreen;

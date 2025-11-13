@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import React from 'react';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native';
 import { StackScreenProps } from '@react-navigation/stack';
 
 type RootStackParamList = {
@@ -11,122 +11,117 @@ type RootStackParamList = {
 type RegisterScreenProps = StackScreenProps<RootStackParamList, 'Register'>;
 
 const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
-  
   return (
-    <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContainer}>
-        <View style={styles.containerHeader}>
-          <Text style={styles.title}>CRIE SUA CONTA</Text>
-        </View>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 0}
+    >
+      <Text style={styles.title}>CADASTRO</Text>
 
-        <View style={styles.formContainer}>
-          <Text style={styles.message}>Nome completo</Text>
-          <TextInput
-            placeholder="Digite seu nome completo"
-            style={styles.input}
-          />
+      <View style={styles.form}>
+        <Text style={styles.label}>Nome</Text>
+        <TextInput
+          placeholder="Digite seu nome..."
+          style={styles.input}
+        />
 
-          <Text style={styles.message}>Data de nascimento</Text>
-          <TextInput
-            placeholder="dd/mm/aaaa"
-            style={styles.input}
-          />
+        <Text style={styles.label}>Email</Text>
+        <TextInput
+          placeholder="Digite seu email..."
+          style={styles.input}
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
 
-          <Text style={styles.message}>Email</Text>
-          <TextInput
-            placeholder="Digite seu email"
-            style={styles.input}
-          />
+        <Text style={styles.label}>Senha</Text>
+        <TextInput
+          placeholder="Digite sua senha..."
+          secureTextEntry
+          style={styles.input}
+        />
 
-          <Text style={styles.message}>Senha</Text>
-          <TextInput
-            placeholder="Digite sua senha"
-            style={styles.input}
-            secureTextEntry
-          />
+        <Text style={styles.label}>Confirmar Senha</Text>
+        <TextInput
+          placeholder="Confirme sua senha..."
+          secureTextEntry
+          style={styles.input}
+        />
 
-          <Text style={styles.message}>Confirmar senha</Text>
-          <TextInput
-            placeholder="Confirme sua senha..."
-            style={styles.input}
-            secureTextEntry
-          />
+        <TouchableOpacity style={styles.button}>
+          <Text style={styles.buttonText}>CRIAR CONTA</Text>
+        </TouchableOpacity>
 
-          <TouchableOpacity style={styles.button} >
-            <Text style={styles.buttonText}>CADASTRAR</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.buttonRegister}
-            onPress={() => navigation.navigate('Login')}
-          >
-            <Text style={styles.registerText}>Já tem uma conta? Faça login</Text>
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
-    </View>
+        <TouchableOpacity
+          style={styles.loginButton}
+          onPress={() => navigation.navigate('Login')}
+        >
+          <Text style={styles.loginText}>Já possui conta? Entrar</Text>
+        </TouchableOpacity>
+      </View>
+    </KeyboardAvoidingView>
   );
 };
 
 const styles = StyleSheet.create({
-  scrollContainer: {
-    flexGrow: 1,
-  },
   container: {
     flex: 1,
-    backgroundColor: '#199fa8',
-  },
-  containerHeader: {
-    marginTop: 50,
-    marginBottom: 40,
-    alignContent: 'center',
+    backgroundColor: '#ffffff',
     alignItems: 'center',
+    paddingTop: 80,
   },
+
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: 'bold',
-    color: 'black',
+    marginBottom: 40,
+    color: '#000',
   },
-  formContainer: {
-    flex: 1,
-    backgroundColor: '#FFF',
-    borderTopLeftRadius: 25,
-    borderTopRightRadius: 25,
-    paddingHorizontal: 25,
-    paddingTop: 30,
-    paddingBottom: 50,
+
+  form: {
+    width: '85%',
   },
-  message: {
-    fontSize: 20,
-    marginTop: 20,
+
+  label: {
+    fontSize: 18,
+    marginBottom: 8,
+    color: '#444',
   },
+
   input: {
-    borderBottomWidth: 1,
-    height: 40,
-    marginBottom: 12,
+    backgroundColor: '#f5f5f5',
+    borderRadius: 12,
+    paddingHorizontal: 15,
+    paddingVertical: 12,
     fontSize: 16,
+    marginBottom: 18,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
   },
+
   button: {
     backgroundColor: '#199fa8',
-    width: '100%',
-    borderRadius: 4,
-    paddingVertical: 10,
-    marginTop: 30,
-    justifyContent: 'center',
+    borderRadius: 12,
+    paddingVertical: 15,
     alignItems: 'center',
+    marginTop: 10,
   },
+
   buttonText: {
-    color: '#474747',
     fontSize: 18,
     fontWeight: 'bold',
+    color: '#fff',
   },
-  buttonRegister: {
-    marginTop: 20,
+
+  loginButton: {
+    marginTop: 18,
     alignSelf: 'center',
   },
-  registerText: {
-    color: '#a1a1a1',
-  },
+
+  loginText: {
+    color: '#777',
+    fontSize: 15,
+  }
 });
 
 export default RegisterScreen;

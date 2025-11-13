@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import { StackScreenProps } from '@react-navigation/stack';
@@ -14,32 +13,27 @@ type WelcomeScreenProps = StackScreenProps<RootStackParamList, 'Welcome'>;
 const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ navigation }) => {
   return (
     <View style={styles.container}>
-      <View style={styles.containerLogo}>
-        <Image
-          source={require('../../assets/logoS.png')}
-          style={{ width: '120%' }}
-          resizeMode="contain"
-        />
-      </View>
+      <Image
+        source={require('../../assets/logoS.png')}
+        style={styles.logo}
+        resizeMode="contain"
+      />
+      <Text style={styles.title}>Bem-vindo</Text>
+      <Text style={styles.text}>Faça Login ou Cadastre-se</Text>
 
-      <View style={styles.containerForm}>
-        <Text style={styles.title}>HEALTH BET</Text>
-        <Text style={styles.text}>Faça Login ou Cadastre-se</Text>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.navigate('Login')}
+      >
+        <Text style={styles.buttonText}>Login</Text>
+      </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() => navigation.navigate('Login')}
-        >
-          <Text style={styles.buttonText}>Login</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() => navigation.navigate('Register')}
-        >
-          <Text style={styles.buttonText}>Cadastre-se</Text>
-        </TouchableOpacity>
-      </View>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.navigate('Register')}
+      >
+        <Text style={styles.buttonText}>Cadastre-se</Text>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -48,40 +42,33 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#d3d6db',
-  },
-  containerLogo: {
-    flex: 2,
-    backgroundColor: '#d3d6db',
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 20,
   },
-  containerForm: {
-    flex: 1,
-    backgroundColor: '#FFF',
-    borderTopLeftRadius: 25,
-    borderTopRightRadius: 25,
-    paddingStart: '5%',
-    paddingEnd: '5%',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginTop: 28,
-    marginBottom: 12,
-  },
-  text: {
-    color: '#a1a1a1',
+  logo: {
+    width: '70%',
     marginBottom: 20,
   },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  text: {
+    fontSize: 16,
+    color: '#555',
+    marginBottom: 30,
+  },
   button: {
-    backgroundColor: '#d4ffed',
+    backgroundColor: '#199fa8',
     borderRadius: 8,
     paddingVertical: 12,
+    width: '70%',
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 15,
   },
   buttonText: {
-    color: 'black',
     fontSize: 18,
     fontWeight: 'bold',
   },
